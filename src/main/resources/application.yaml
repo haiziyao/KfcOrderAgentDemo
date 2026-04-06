@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+spring:
+  application:
+    name: kfcOrder
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://your_mysql_ip/kfc?useSSL=false&serverTimezone=UTC
+    username: your_db_name
+    password: your_db_pwd
+  # 数据源配置
+  data:
+    redis:
+      host: your_redis_ip  # Redis服务器地址
+      port: 6379  # Redis服务器连接端口（默认6379）
+  ai:
+    # 智谱AI大模型配置
+    zhipuai:
+      api-key: your_key  # 智谱API密钥（从环境变量ZHIPU_KEY获取）
+      chat:
+        options:
+          model: glm-4.5-air  # 使用的聊天模型名称（glm-4.5-air）
+      embedding:
+        options:
+          model: embedding-3  # 使用的嵌入模型名称（embedding-3）
+          dimensions: 256  # 嵌入向量的维度（256维）
+    vectorstore:
+      redis:
+        initialize-schema: true  # 启动时自动创建Redis向量索引结构（首次部署需开启）
+        prefix: kfc_rag_prefix  # Redis键名前缀，用于区分不同应用的向量数据
+        index-name: kfc_rag_index  # Redis向量索引名称
